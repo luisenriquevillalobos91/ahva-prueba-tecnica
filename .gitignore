@@ -1,0 +1,17 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+
+# Docker / entorno
+.env
+
+# Logs
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db

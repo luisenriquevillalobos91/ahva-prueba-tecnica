@@ -1,0 +1,30 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: ahva_sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Ahva2026*Prueba"
+    ports:
+      - "14333:1433"
+    volumes:
+      - ahva_sqlserver_data:/var/opt/mssql
+    restart: unless-stopped
+
+  web:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    container_name: ahva_web
+    working_dir: /app
+    volumes:
+      - ./AhvaPrueba:/app
+    ports:
+      - "8085:8080"
+    environment:
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=AhvaPruebaDb;User Id=sa;Password=Ahva2026*Prueba;TrustServerCertificate=True;MultipleActiveResultSets=true"
+    depends_on:
+      - sqlserver
+    command: dotnet run --urls http://0.0.0.0:8080
+
+volumes:
+  ahva_sqlserver_data:
