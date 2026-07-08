@@ -1,31 +1,38 @@
-using System.Diagnostics;
+using AhvaPrueba.Data;
 using Microsoft.AspNetCore.Mvc;
-using AhvaPrueba.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace AhvaPrueba.Controllers;
 
 public class HomeController : Controller
 {
-    private readonly ILogger<HomeController> _logger;
+    private readonly AppDbContext _context;
 
-    public HomeController(ILogger<HomeController> logger)
+    public HomeController(AppDbContext context)
     {
-        _logger = logger;
+        _context = context;
     }
 
-    public IActionResult Index()
+    [HttpGet]
+    public async Task<IActionResult> Perfil()
     {
-        return View();
-    }
+        var usuarioId = HttpContext.Session.GetInt32("UsuarioId");
 
-    public IActionResult Privacy()
-    {
-        return View();
-    }
+        if (usuarioId == null)
+        {
+            TempData["SesionExpirada"] = "Su sesión ha expirado debido a inactividad. Por favor, inicie sesión nuevamente.";
+            return RedirectToAction("Login", "Auth");
+        }
 
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
-    {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Id == usuarioId.Value);
+
+        if (usuario == null)
+        {
+            HttpContext.Session.Clear();
+            TempData["SesionExpirada"] = "No se pudo validar la sesión. Inicie sesión nuevamente.";
+            return RedirectToAction("Login", "Auth");
+        }
+
+        return View(usuario);
     }
 }
