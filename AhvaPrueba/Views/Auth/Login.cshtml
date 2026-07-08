@@ -12,87 +12,129 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Iniciar sesión - AHVA</title>
 
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/site.css?v=30" />
 </head>
-<body class="auth-body">
-    <header class="auth-topbar">
-        <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
-            <div class="brand-block">
-                <div class="brand-title">AHVA</div>
-                <div class="brand-subtitle">Plataforma de acceso institucional</div>
-            </div>
-            <div class="topbar-text d-none d-md-block">Acceso seguro</div>
-        </div>
+<body class="figma-auth-body">
+
+    <header class="figma-redbar">
+        <div class="figma-logo">CEPIAA</div>
+        <div class="figma-help">?</div>
     </header>
 
-    <main class="auth-main">
-        <section class="login-card shadow-lg">
-            <div class="login-header text-center">
-                <div class="login-logo">A</div>
-                <h1>Iniciar sesión</h1>
-                <p>Ingrese sus credenciales para continuar</p>
-            </div>
-
-            @if (!string.IsNullOrWhiteSpace(sesionExpirada))
-            {
-                <div class="alert alert-warning small">
-                    @sesionExpirada
-                </div>
-            }
-
-            @if (!ViewData.ModelState.IsValid)
-            {
-                <div class="alert alert-danger small">
-                    Revise los datos ingresados. Usuario o contraseña incorrectos.
-                </div>
-            }
-
+    <main class="figma-auth-main">
+        <section class="figma-login-card">
             <form asp-controller="Auth" asp-action="Login" method="post" id="loginForm" novalidate>
                 @Html.AntiForgeryToken()
 
-                <div class="mb-3">
-                    <label asp-for="TipoDocumento" class="form-label">Tipo de documento</label>
-                    <select asp-for="TipoDocumento" class="form-select">
-                        <option value="DNI">DNI</option>
-                        <option value="CE">Carnet de extranjería</option>
-                        <option value="PAS">Pasaporte</option>
-                    </select>
-                    <span asp-validation-for="TipoDocumento" class="text-danger small"></span>
+                <div class="doc-tabs">
+                    <label class="doc-tab active">
+                        <input type="radio" asp-for="TipoDocumento" value="DNI" checked />
+                        DNI
+                    </label>
+
+                    <label class="doc-tab">
+                        <input type="radio" asp-for="TipoDocumento" value="CE" />
+                        CE
+                    </label>
                 </div>
 
-                <div class="mb-3">
-                    <label asp-for="Usuario" class="form-label">Usuario</label>
-                    <input asp-for="Usuario" class="form-control" placeholder="Ingrese su número de documento" autocomplete="username" />
-                    <span asp-validation-for="Usuario" class="text-danger small"></span>
-                </div>
+                <div class="figma-field">
+                    <label asp-for="Usuario">Usuario</label>
 
-                <div class="mb-2">
-                    <label asp-for="Password" class="form-label">Contraseña</label>
-                    <div class="password-wrapper">
-                        <input asp-for="Password" type="password" class="form-control" placeholder="Ingrese su contraseña" autocomplete="current-password" id="passwordInput" />
-                        <button type="button" class="btn-password-toggle" id="togglePassword">Mostrar</button>
+                    <div class="input-icon-wrap">
+                        <span class="field-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Z"></path>
+                                <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6"></path>
+                            </svg>
+                        </span>
+
+                        <input asp-for="Usuario"
+                               id="usuarioInput"
+                               placeholder="Ingresar usuario"
+                               autocomplete="username"
+                               class="figma-input" />
                     </div>
-                    <span asp-validation-for="Password" class="text-danger small"></span>
+
+                    <span asp-validation-for="Usuario" id="usuarioError" class="figma-validation"></span>
                 </div>
 
-                <div class="d-flex justify-content-end mb-4">
-                    <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+                <div class="figma-field">
+                    <label asp-for="Password">Contraseña</label>
+
+                    <div class="input-icon-wrap">
+                        <span class="field-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="5" y="10" width="14" height="10" rx="2"></rect>
+                                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                            </svg>
+                        </span>
+
+                        <input asp-for="Password"
+                               id="passwordInput"
+                               type="password"
+                               placeholder="Ingresar contraseña"
+                               autocomplete="current-password"
+                               class="figma-input" />
+
+                        <button type="button" id="togglePassword" class="eye-button" aria-label="Mostrar contraseña">
+                            <svg class="eye-open" viewBox="0 0 24 24">
+                                <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path>
+                                <circle cx="12" cy="12" r="2.5"></circle>
+                            </svg>
+
+                            <svg class="eye-off" viewBox="0 0 24 24">
+                                <path d="M3 3l18 18"></path>
+                                <path d="M10.6 10.6A2.5 2.5 0 0 0 13.4 13.4"></path>
+                                <path d="M9.9 5.3A9.7 9.7 0 0 1 12 5c6 0 9.5 7 9.5 7a17.8 17.8 0 0 1-2.3 3.1"></path>
+                                <path d="M6.6 6.8C3.9 8.6 2.5 12 2.5 12s3.5 7 9.5 7a9.6 9.6 0 0 0 4.1-.9"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <span asp-validation-for="Password" id="passwordError" class="figma-validation"></span>
                 </div>
 
-                <button type="submit" class="btn btn-login w-100" id="loginButton">
+                <a href="#" class="forgot-link">¿Olvidó su contraseña?</a>
+
+                <button type="submit" class="figma-login-button" id="loginButton">
                     Ingresar
                 </button>
             </form>
+        </section>
 
-            <div class="demo-box mt-4">
-                <strong>Usuario demo:</strong> 46844596<br />
-                <strong>Contraseña:</strong> 123456
+        <section class="support-card">
+            <div class="support-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 12a8 8 0 0 1 16 0"></path>
+                    <path d="M5 12h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2Z"></path>
+                    <path d="M19 12h-3v6h3a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2Z"></path>
+                    <path d="M16 18c0 1.1-1.8 2-4 2"></path>
+                </svg>
             </div>
+            <p>
+                ¿Necesita ayuda?,
+                <a href="#">contacte con el área de soporte.</a>
+            </p>
         </section>
     </main>
 
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/login.js"></script>
+    @if (!string.IsNullOrWhiteSpace(sesionExpirada))
+    {
+        <div class="session-expired-toast">
+            <div class="toast-info-icon">i</div>
+            <p>@sesionExpirada</p>
+        </div>
+    }
+
+    <footer class="figma-footer">
+        <div class="peru-box">PERÚ</div>
+        <div class="footer-box">Presidencia<br />del Consejo de Ministros</div>
+        <div class="footer-box">Centro Nacional<br />Planeamiento Estratégico</div>
+    </footer>
+
+    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/login.js?v=30"></script>
 </body>
 </html>

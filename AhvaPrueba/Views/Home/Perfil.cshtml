@@ -2,6 +2,10 @@
 
 @{
     Layout = null;
+
+    var nombres = "July Camila";
+    var primerApellido = "Mendoza";
+    var segundoApellido = "Quispe";
 }
 
 <!DOCTYPE html>
@@ -11,133 +15,192 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Perfil de usuario - AHVA</title>
 
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/site.css?v=10" />
 </head>
-<body class="profile-body">
-    <header class="app-topbar">
-        <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
-            <div>
-                <div class="app-logo-text">AHVA</div>
-                <div class="app-subtitle">Gestión de usuario</div>
+<body class="figma-profile-body">
+
+    <aside class="figma-sidebar">
+        <button class="sidebar-menu">☰</button>
+        <nav class="sidebar-nav">
+            <span>⌂</span>
+            <span>▥</span>
+            <span class="active">▣</span>
+            <span>⌕</span>
+        </nav>
+    </aside>
+
+    <header class="figma-profile-topbar">
+        <div class="topbar-left">
+            <strong>CEPIAA</strong>
+        </div>
+
+        <div class="topbar-right">
+            <span class="top-icon">?</span>
+            <span class="top-icon">🔔</span>
+            <span class="top-user-icon">●</span>
+            <div class="top-user-text">
+                <strong>@Model.NombreCompleto</strong>
+                <span>@Model.Rol</span>
             </div>
 
-            <form asp-controller="Auth" asp-action="Logout" method="post">
+            <form asp-controller="Auth" asp-action="Logout" method="post" class="ms-2">
                 @Html.AntiForgeryToken()
-                <button class="btn btn-outline-light btn-sm">Cerrar sesión</button>
+                <button class="logout-icon" title="Cerrar sesión">Salir</button>
             </form>
         </div>
     </header>
 
-    <main class="profile-main container">
-        <section class="profile-card shadow-sm">
-            <div class="profile-title-row">
-                <div>
-                    <h1>Mi Perfil</h1>
-                    <p>Información personal y datos institucionales del usuario autenticado.</p>
+    <main class="figma-profile-main">
+        <div class="breadcrumb-text">Perfil de usuario</div>
+        <h1 class="page-title">Perfil de usuario</h1>
+
+        <section class="figma-user-card">
+
+            <div class="profile-header">
+                <div class="avatar-figma">
+                    <span>👤</span>
                 </div>
 
-                <span class="status-pill">Cuenta activa</span>
-            </div>
-
-            <hr />
-
-            <div class="row g-4">
-                <div class="col-lg-4">
-                    <div class="user-summary">
-                        <div class="avatar-circle">
-                            @Model.NombreCompleto.Substring(0, 1)
-                        </div>
+                <div class="profile-name-block">
+                    <div class="name-line">
                         <h2>@Model.NombreCompleto</h2>
-                        <p>@Model.Cargo</p>
-                        <span>@Model.Rol</span>
+                        <span class="active-badge">Activo</span>
                     </div>
-                </div>
-
-                <div class="col-lg-8">
-                    <div class="info-grid">
-                        <div class="info-item">
-                            <label>Tipo de documento</label>
-                            <strong>@Model.TipoDocumento</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <label>Número de documento</label>
-                            <strong>@Model.NumeroDocumento</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <label>Institución</label>
-                            <strong>@Model.Institucion</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <label>Nacionalidad</label>
-                            <strong>@Model.Nacionalidad</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <label>Sexo</label>
-                            <strong>@Model.Sexo</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <label>Tipo de contratación</label>
-                            <strong>@Model.TipoContratacion</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <label>Correo principal</label>
-                            <strong>@Model.CorreoPrincipal</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <label>Teléfono móvil</label>
-                            <strong>@Model.TelefonoMovil</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <label>Fecha de nacimiento</label>
-                            <strong>@Model.FechaNacimiento?.ToString("dd/MM/yyyy")</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <label>Fecha de contratación</label>
-                            <strong>@Model.FechaContratacion?.ToString("dd/MM/yyyy")</strong>
-                        </div>
-                    </div>
+                    <p>@Model.Cargo</p>
+                    <small>@Model.Institucion</small>
                 </div>
             </div>
 
-            <div class="profile-actions">
-                <button class="btn btn-danger" id="openSessionModal">Simular aviso de sesión</button>
-                <a class="btn btn-outline-secondary" asp-controller="Auth" asp-action="Bienvenida">Ver pantalla de bienvenida</a>
+            <div class="profile-tabs">
+                <button class="tab active">Información básica</button>
+                <button class="tab">Responsabilidades</button>
+                <button class="tab">Historial de responsabilidades</button>
+            </div>
+
+            <div class="profile-form-grid">
+                <div class="field-box">
+                    <label>Nombres</label>
+                    <div class="readonly-input">@nombres</div>
+                </div>
+
+                <div class="field-box">
+                    <label>Primer Apellido</label>
+                    <div class="readonly-input">@primerApellido</div>
+                </div>
+
+                <div class="field-box">
+                    <label>Segundo Apellido</label>
+                    <div class="readonly-input">@segundoApellido</div>
+                </div>
+
+                <div class="field-box">
+                    <label>Tipo de Documento de Identidad</label>
+                    <div class="readonly-input">@Model.TipoDocumento</div>
+                </div>
+
+                <div class="field-box">
+                    <label>N° de Documento de Identidad</label>
+                    <div class="readonly-input">@Model.NumeroDocumento</div>
+                </div>
+
+                <div class="field-box">
+                    <label>Fecha de nacimiento</label>
+                    <div class="readonly-input">@Model.FechaNacimiento?.ToString("dd / MM / yyyy")</div>
+                </div>
+
+                <div class="field-box">
+                    <label>Nacionalidad</label>
+                    <div class="readonly-input">@Model.Nacionalidad</div>
+                </div>
+
+                <div class="field-box">
+                    <label>Sexo</label>
+                    <div class="readonly-input">@Model.Sexo</div>
+                </div>
+
+                <div class="field-box with-edit">
+                    <label>Correo electrónico principal</label>
+                    <div class="readonly-input">@Model.CorreoPrincipal <span class="edit-pencil">✎</span></div>
+                </div>
+
+                <div class="field-box">
+                    <label>Correo electrónico secundario <span>(Opcional)</span></label>
+                    <div class="empty-input"></div>
+                </div>
+
+                <div class="field-box with-edit">
+                    <label>Teléfono Móvil</label>
+                    <div class="readonly-input">@Model.TelefonoMovil <span class="edit-pencil">✎</span></div>
+                </div>
+
+                <div class="field-box phone-secondary">
+                    <label>Teléfono secundario <span>(Opcional)</span></label>
+                    <div class="phone-row">
+                        <div class="select-fake">Tipo⌄</div>
+                        <div class="disabled-input"></div>
+                    </div>
+                </div>
+
+                <div class="field-box">
+                    <label>Tipo de Contratación</label>
+                    <div class="readonly-input">@Model.TipoContratacion</div>
+                </div>
+
+                <div class="field-box">
+                    <label>Fecha de contratación</label>
+                    <div class="readonly-input">@Model.FechaContratacion?.ToString("dd / MM / yyyy")</div>
+                </div>
+            </div>
+
+            <div class="profile-actions-figma">
+                <button class="btn-session-warning" id="openSessionModal">Simular sesión por expirar</button>
+                <a class="btn-welcome-link" asp-controller="Auth" asp-action="Bienvenida">Ver bienvenida</a>
             </div>
         </section>
     </main>
 
+    <footer class="figma-profile-footer">
+        <div class="footer-peru">PERÚ</div>
+        <div class="footer-gray">Presidencia<br />del Consejo de Ministros</div>
+        <div class="footer-gray">Centro Nacional<br />Planeamiento Estratégico</div>
+    </footer>
+
     <div class="modal fade" id="sessionModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content session-modal">
-                <div class="modal-header">
-                    <h5 class="modal-title">Sesión por expirar</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        <div class="modal-dialog modal-dialog-centered figma-session-dialog">
+            <div class="modal-content session-expire-card">
+                <div class="session-warning-icon">⚠</div>
+
+                <div class="session-content">
+                    <h5>Su sesión esta a punto de expirar</h5>
+                    <p>
+                        Por seguridad, su sesión expirará en 49 segundos.
+                        Para continuar, seleccione "Extender sesión"
+                    </p>
                 </div>
-                <div class="modal-body">
-                    Su sesión está por expirar debido a inactividad. ¿Desea continuar conectado?
-                </div>
-                <div class="modal-footer">
-                    <form asp-controller="Auth" asp-action="Logout" method="post">
-                        @Html.AntiForgeryToken()
-                        <button type="submit" class="btn btn-outline-secondary">Cerrar sesión</button>
-                    </form>
-                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Continuar</button>
-                </div>
+
+                <button type="button" class="extend-session-btn" data-bs-dismiss="modal">
+                    Extender sesión
+                </button>
             </div>
         </div>
     </div>
 
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/login.js"></script>
+    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/login.js?v=30"></script>
+
+    <script>
+        setTimeout(() => {
+            const modalElement = document.getElementById("sessionModal");
+            if (modalElement && window.bootstrap) {
+                const sessionModal = new bootstrap.Modal(modalElement);
+                sessionModal.show();
+            }
+        }, 45000);
+
+        setTimeout(() => {
+            window.location.href = "/Auth/SessionExpired";
+        }, 60000);
+    </script>
 </body>
 </html>

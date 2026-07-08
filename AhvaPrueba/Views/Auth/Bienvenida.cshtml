@@ -9,17 +9,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Bienvenida - AHVA</title>
 
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/site.css?v=30" />
 </head>
-<body class="message-body">
-    <section class="message-card shadow-lg">
-        <div class="message-icon success">✓</div>
-        <h1>¡Bienvenido!</h1>
-        <p>
-            Su cuenta ha sido validada correctamente. Ya puede acceder a la plataforma institucional.
-        </p>
-        <a class="btn btn-danger w-100" asp-controller="Auth" asp-action="Login">Ir al inicio de sesión</a>
-    </section>
+<body class="figma-auth-body">
+
+    <header class="figma-redbar">
+        <div class="figma-logo"></div>
+        <div class="figma-help">?</div>
+    </header>
+
+    <main class="welcome-main">
+        <section class="welcome-card">
+            <div class="welcome-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M5 15c-1.5 1.3-2 3.8-2 3.8s2.5-.5 3.8-2"></path>
+                    <path d="M8.5 14.5 5.5 11.5c2.6-5.2 7.1-8.1 13.5-8.5-.4 6.4-3.3 10.9-8.5 13.5Z"></path>
+                    <circle cx="15" cy="9" r="1.8"></circle>
+                    <path d="M9 17l-2 2"></path>
+                    <path d="M14.5 14.5 17 17l4-4"></path>
+                </svg>
+            </div>
+
+            <h1>¡Bienvenida, July!</h1>
+
+            <p>Su cuenta en el aplicativo X está activada.</p>
+            <p>Ya puede iniciar sesión.</p>
+
+            <a class="welcome-button" asp-controller="Auth" asp-action="Login">
+                Iniciar sesión
+            </a>
+        </section>
+    </main>
+
+    <footer class="figma-footer">
+        <div class="peru-box">PERÚ</div>
+        <div class="footer-box">Presidencia<br />del Consejo de Ministros</div>
+        <div class="footer-box">Centro Nacional<br />Planeamiento Estratégico</div>
+    </footer>
+
 </body>
 </html>

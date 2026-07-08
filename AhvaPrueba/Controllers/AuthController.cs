@@ -8,6 +8,7 @@ namespace AhvaPrueba.Controllers;
 public class AuthController : Controller
 {
     private readonly AppDbContext _context;
+    private const int MaxIntentos = 3;
 
     public AuthController(AppDbContext context)
     {
@@ -15,9 +16,15 @@ public class AuthController : Controller
     }
 
     [HttpGet]
+    public IActionResult Bienvenida()
+    {
+        return View();
+    }
+
+    [HttpGet]
     public IActionResult Login()
     {
-        if (HttpContext.Session.GetInt32("UsuarioId") != null)
+        if (TempData["ForzarLogin"] == null && HttpContext.Session.GetInt32("UsuarioId") != null)
         {
             return RedirectToAction("Perfil", "Home");
         }
@@ -42,18 +49,24 @@ public class AuthController : Controller
         if (usuario == null)
         {
             ModelState.AddModelError(nameof(model.Usuario), "Usuario incorrecto");
-            ModelState.AddModelError(nameof(model.Password), "Contraseña incorrecta");
             return View(model);
         }
 
-        if (usuario.BloqueadoHasta.HasValue && usuario.BloqueadoHasta.Value > DateTime.Now)
+        if (usuario.BloqueadoHasta.HasValue)
         {
-            return RedirectToAction(nameof(Bloqueada));
+            if (usuario.BloqueadoHasta.Value > DateTime.Now)
+            {
+                return RedirectToAction(nameof(Bloqueada));
+            }
+
+            usuario.BloqueadoHasta = null;
+            usuario.IntentosFallidos = 0;
+            await _context.SaveChangesAsync();
         }
 
         if (!usuario.Activo)
         {
-            ModelState.AddModelError(string.Empty, "La cuenta no se encuentra activa.");
+            ModelState.AddModelError(nameof(model.Usuario), "La cuenta no se encuentra activa.");
             return View(model);
         }
 
@@ -61,17 +74,25 @@ public class AuthController : Controller
         {
             usuario.IntentosFallidos++;
 
-            if (usuario.IntentosFallidos >= 5)
+            if (usuario.IntentosFallidos >= MaxIntentos)
             {
-                usuario.BloqueadoHasta = DateTime.Now.AddMinutes(15);
+                usuario.BloqueadoHasta = DateTime.Now.AddMinutes(1);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Bloqueada));
             }
 
             await _context.SaveChangesAsync();
 
-            ModelState.AddModelError(nameof(model.Usuario), "Usuario incorrecto");
-            ModelState.AddModelError(nameof(model.Password), "Contraseña incorrecta");
+            var intentosRestantes = MaxIntentos - usuario.IntentosFallidos;
+            var textoIntentos = intentosRestantes == 1
+                ? "Te queda 1 intento."
+                : $"Te quedan {intentosRestantes} intentos.";
+
+            ModelState.AddModelError(
+                nameof(model.Password),
+                $"Contraseña incorrecta. {textoIntentos}"
+            );
+
             return View(model);
         }
 
@@ -87,9 +108,13 @@ public class AuthController : Controller
     }
 
     [HttpGet]
-    public IActionResult Bienvenida()
+    public IActionResult SessionExpired()
     {
-        return View();
+        HttpContext.Session.Clear();
+        TempData["SesionExpirada"] = "Su sesión ha expirado debido a inactividad. Por favor, inicie sesión nuevamente.";
+        TempData["ForzarLogin"] = true;
+
+        return RedirectToAction(nameof(Login));
     }
 
     [HttpGet]

@@ -9,17 +9,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Cuenta bloqueada - AHVA</title>
 
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/site.css?v=30" />
 </head>
-<body class="message-body">
-    <section class="message-card shadow-lg">
-        <div class="message-icon danger">!</div>
-        <h1>Cuenta bloqueada</h1>
-        <p>
-            Por seguridad, la cuenta ha sido bloqueada temporalmente debido a varios intentos fallidos de inicio de sesión.
-        </p>
-        <a class="btn btn-danger w-100" asp-controller="Auth" asp-action="Login">Volver al inicio de sesión</a>
-    </section>
+<body class="figma-auth-body">
+
+    <header class="figma-redbar">
+        <div class="figma-logo">CEPIAA</div>
+        <div class="figma-help">?</div>
+    </header>
+
+    <main class="welcome-main">
+        <section class="blocked-card">
+            <div class="blocked-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 12a8 8 0 0 1 16 0"></path>
+                    <path d="M5 12h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2Z"></path>
+                    <path d="M19 12h-3v6h3a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2Z"></path>
+                    <path d="M16 18c0 1.1-1.8 2-4 2"></path>
+                </svg>
+            </div>
+
+            <h1>Cuenta bloqueada<br />temporalmente</h1>
+
+            <p>
+                Has excedido el número máximo de intentos fallidos (3).
+                Por seguridad, tu cuenta ha sido bloqueada durante 1 minuto.
+                Intenta nuevamente más tarde.
+            </p>
+
+            <a class="blocked-link" asp-controller="Auth" asp-action="Login">
+                Volver al login
+            </a>
+        </section>
+    </main>
+
+    <footer class="figma-footer">
+        <div class="peru-box">PERÚ</div>
+        <div class="footer-box">Presidencia<br />del Consejo de Ministros</div>
+        <div class="footer-box">Centro Nacional<br />Planeamiento Estratégico</div>
+    </footer>
+
 </body>
 </html>
