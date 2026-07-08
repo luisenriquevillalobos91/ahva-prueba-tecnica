@@ -1,17 +1,16 @@
 # .NET
-bin/
-obj/
+**/bin/
+**/obj/
 *.user
 *.suo
 .vs/
+
+# Visual Studio Code
 .vscode/
-
-# Docker / entorno
-.env
-
-# Logs
-*.log
 
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Variables locales
+.env
