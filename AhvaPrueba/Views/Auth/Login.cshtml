@@ -1,0 +1,98 @@
+@model AhvaPrueba.Models.LoginViewModel
+
+@{
+    Layout = null;
+    var sesionExpirada = TempData["SesionExpirada"] as string;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Iniciar sesión - AHVA</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body class="auth-body">
+    <header class="auth-topbar">
+        <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
+            <div class="brand-block">
+                <div class="brand-title">AHVA</div>
+                <div class="brand-subtitle">Plataforma de acceso institucional</div>
+            </div>
+            <div class="topbar-text d-none d-md-block">Acceso seguro</div>
+        </div>
+    </header>
+
+    <main class="auth-main">
+        <section class="login-card shadow-lg">
+            <div class="login-header text-center">
+                <div class="login-logo">A</div>
+                <h1>Iniciar sesión</h1>
+                <p>Ingrese sus credenciales para continuar</p>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(sesionExpirada))
+            {
+                <div class="alert alert-warning small">
+                    @sesionExpirada
+                </div>
+            }
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger small">
+                    Revise los datos ingresados. Usuario o contraseña incorrectos.
+                </div>
+            }
+
+            <form asp-controller="Auth" asp-action="Login" method="post" id="loginForm" novalidate>
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label asp-for="TipoDocumento" class="form-label">Tipo de documento</label>
+                    <select asp-for="TipoDocumento" class="form-select">
+                        <option value="DNI">DNI</option>
+                        <option value="CE">Carnet de extranjería</option>
+                        <option value="PAS">Pasaporte</option>
+                    </select>
+                    <span asp-validation-for="TipoDocumento" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Usuario" class="form-label">Usuario</label>
+                    <input asp-for="Usuario" class="form-control" placeholder="Ingrese su número de documento" autocomplete="username" />
+                    <span asp-validation-for="Usuario" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-2">
+                    <label asp-for="Password" class="form-label">Contraseña</label>
+                    <div class="password-wrapper">
+                        <input asp-for="Password" type="password" class="form-control" placeholder="Ingrese su contraseña" autocomplete="current-password" id="passwordInput" />
+                        <button type="button" class="btn-password-toggle" id="togglePassword">Mostrar</button>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex justify-content-end mb-4">
+                    <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <button type="submit" class="btn btn-login w-100" id="loginButton">
+                    Ingresar
+                </button>
+            </form>
+
+            <div class="demo-box mt-4">
+                <strong>Usuario demo:</strong> 46844596<br />
+                <strong>Contraseña:</strong> 123456
+            </div>
+        </section>
+    </main>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/login.js"></script>
+</body>
+</html>

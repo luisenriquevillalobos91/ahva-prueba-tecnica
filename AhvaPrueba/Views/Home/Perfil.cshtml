@@ -1,0 +1,143 @@
+@model AhvaPrueba.Models.Usuario
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Perfil de usuario - AHVA</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body class="profile-body">
+    <header class="app-topbar">
+        <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
+            <div>
+                <div class="app-logo-text">AHVA</div>
+                <div class="app-subtitle">Gestión de usuario</div>
+            </div>
+
+            <form asp-controller="Auth" asp-action="Logout" method="post">
+                @Html.AntiForgeryToken()
+                <button class="btn btn-outline-light btn-sm">Cerrar sesión</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="profile-main container">
+        <section class="profile-card shadow-sm">
+            <div class="profile-title-row">
+                <div>
+                    <h1>Mi Perfil</h1>
+                    <p>Información personal y datos institucionales del usuario autenticado.</p>
+                </div>
+
+                <span class="status-pill">Cuenta activa</span>
+            </div>
+
+            <hr />
+
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="user-summary">
+                        <div class="avatar-circle">
+                            @Model.NombreCompleto.Substring(0, 1)
+                        </div>
+                        <h2>@Model.NombreCompleto</h2>
+                        <p>@Model.Cargo</p>
+                        <span>@Model.Rol</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Tipo de documento</label>
+                            <strong>@Model.TipoDocumento</strong>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Número de documento</label>
+                            <strong>@Model.NumeroDocumento</strong>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Institución</label>
+                            <strong>@Model.Institucion</strong>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Nacionalidad</label>
+                            <strong>@Model.Nacionalidad</strong>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Sexo</label>
+                            <strong>@Model.Sexo</strong>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Tipo de contratación</label>
+                            <strong>@Model.TipoContratacion</strong>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Correo principal</label>
+                            <strong>@Model.CorreoPrincipal</strong>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Teléfono móvil</label>
+                            <strong>@Model.TelefonoMovil</strong>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Fecha de nacimiento</label>
+                            <strong>@Model.FechaNacimiento?.ToString("dd/MM/yyyy")</strong>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Fecha de contratación</label>
+                            <strong>@Model.FechaContratacion?.ToString("dd/MM/yyyy")</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <button class="btn btn-danger" id="openSessionModal">Simular aviso de sesión</button>
+                <a class="btn btn-outline-secondary" asp-controller="Auth" asp-action="Bienvenida">Ver pantalla de bienvenida</a>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal fade" id="sessionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content session-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title">Sesión por expirar</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    Su sesión está por expirar debido a inactividad. ¿Desea continuar conectado?
+                </div>
+                <div class="modal-footer">
+                    <form asp-controller="Auth" asp-action="Logout" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline-secondary">Cerrar sesión</button>
+                    </form>
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Continuar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/login.js"></script>
+</body>
+</html>

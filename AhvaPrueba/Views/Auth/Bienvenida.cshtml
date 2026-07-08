@@ -1,0 +1,25 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bienvenida - AHVA</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body class="message-body">
+    <section class="message-card shadow-lg">
+        <div class="message-icon success">✓</div>
+        <h1>¡Bienvenido!</h1>
+        <p>
+            Su cuenta ha sido validada correctamente. Ya puede acceder a la plataforma institucional.
+        </p>
+        <a class="btn btn-danger w-100" asp-controller="Auth" asp-action="Login">Ir al inicio de sesión</a>
+    </section>
+</body>
+</html>
